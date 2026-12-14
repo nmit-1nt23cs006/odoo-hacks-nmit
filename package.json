@@ -1,22 +1,9 @@
 {
-  "dependencies": {
-    "bcryptjs": "^3.0.2",
-    "cloudinary": "^2.7.0",
-    "cookie-parser": "^1.4.7",
-    "dotenv": "^17.2.2",
-    "express": "^5.1.0",
-    "ioredis": "^5.7.0",
-    "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.18.0",
-    "stripe": "^18.5.0"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.10"
-  },
-  "scripts": {
-    "dev": "nodemon index.js",
-    "start": "node index.js"
-  }
-
+  "name": "campus-market",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A campus essentials store with pay-at-pickup ordering.",
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node index.js", "dev": "node --watch index.js", "test": "node --test" },
+  "dependencies": { "express": "5.1.0" }
 }
-
