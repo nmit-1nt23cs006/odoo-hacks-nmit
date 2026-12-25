@@ -12,6 +12,30 @@ Campus Market is a pay-at-pickup storefront for Odoo Hacks NMIT. Students can br
 
 This is a simulation. No payment or physical order is placed. The bag and latest receipt are saved in this browser. Use **Clear saved receipt** to remove the receipt.
 
+## How pickup reservations work
+
+```mermaid
+flowchart TD
+    A["Browse supplies and fill the bag"] --> B["Enter pickup name and submit order"]
+    B --> C{"Valid order details?"}
+    C -->|No| D["Show validation error"]
+    C -->|Yes| E{"Checkout token in SQLite?"}
+    E -->|Same order| F["Return saved receipt"]
+    E -->|Different order| G["Reject conflicting request"]
+    E -->|New token| H{"All items in stock?"}
+    H -->|No| I["Roll back stock changes and show error"]
+    H -->|Yes| J["Calculate total using server prices"]
+    J --> K[("Commit stock changes and receipt in SQLite")]
+    K --> L["Show pickup reference and amount due"]
+    F --> L
+    classDef success fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef error fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+    class L success
+    class D,G,I error
+```
+
+If a student retries the same order after a connection drops, the server can return the original receipt without deducting stock twice. This works when both requests reach the same SQLite database.
+
 ## Run locally
 
 Install Node.js 24 LTS or newer, then run
