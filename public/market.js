@@ -82,7 +82,8 @@ async function checkout(event){
  panel.querySelector('.primary').textContent='Reserving…';
  try{
   receipt=await api('orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,items,token}),signal:AbortSignal.timeout(18000)});
-  save('receipt',receipt);save('pending',{});bag={};customer='';save('bag',bag);render();showReceipt();await load();
+  for(const product of selected())product.stock=Math.max(0,product.stock-bag[product.id]);
+  save('receipt',receipt);save('pending',{});bag={};customer='';save('bag',bag);render();showReceipt();
  }catch(e){
   await load();showBag();const alert=panel.querySelector('.error')||panel.appendChild(document.createElement('p'));alert.textContent=e.message+' Check your bag before retrying.';
  }finally{busy=false;$('close').disabled=false}
