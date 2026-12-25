@@ -1,22 +1,40 @@
 # Campus Market
-A campus essentials storefront built as an e-commerce demo for Odoo Hacks NMIT. Students can search and filter supplies, manage a bag, reserve available stock under a pickup name, and view a receipt with the amount due at pickup.
 
-## Run on Windows, macOS or Linux
-1. Install Node.js 24 LTS (or newer). Check with `node --version`.
-2. Extract the entire ZIP. Open a terminal inside the folder containing `package.json`.
-3. Run `node index.js`, then open http://localhost:3000. Stop with Ctrl+C.
-4. To run again, use the same command. Runtime dependencies are included for offline use. From a Git checkout, install them with `npm ci` first. PowerShell users can run `npm.cmd ci`.
+**[Open the live store on Vercel](https://campus-market-nmit.vercel.app)** · [Storefront](public/index.html) · [Express API](index.js) · [Checkout tests](test/store.test.js)
+
+Campus Market is a pay-at-pickup storefront for Odoo Hacks NMIT. Students can browse six campus essentials, compare prices, check stock and reserve items under a pickup name.
 
 ## Try the demo
-Search for “grid”, add a notebook to the bag, enter a pickup name and select **Reserve for pickup**. The receipt lists quantities, prices in Indian rupees and the pickup reference. Reopen the bag to view the latest receipt on the same browser.
 
-## Implementation
-- Browser frontend with responsive HTML, CSS and JavaScript. Bag and latest receipt are stored in local browser storage.
-- Express serves the storefront, product catalog and checkout API. Node's built-in SQLite driver persists stock and order records in `data/market.sqlite`.
-- Checkout calculates totals from database prices, verifies all quantities in a transaction, and uses a request token to prevent duplicate orders on retry.
-- Six example products are seeded on first launch. This local demo uses pay at pickup. No payment credentials, database service or environment file is required.
-- `npm test` runs the integration test against an isolated in-memory database. `npm run dev` starts watch mode.
-- For GitHub, commit the project sources and lockfile. The bundled packages and local order data are excluded by `.gitignore`.
+1. Search for **grid** or filter by Stationery, Carry or Desk.
+2. Add two grid notebooks and open **My bag**. The amount due should be ₹298.
+3. Use a fictional name and choose **Reserve for pickup**. Reopen the bag to see the latest receipt.
+
+This is a simulation. No payment or physical order is placed. The bag and latest receipt are saved in this browser. Use **Clear saved receipt** to remove the receipt.
+
+## Run locally
+
+Install Node.js 24 LTS or newer, then run
+
+```bash
+git clone https://github.com/nmit-1nt23cs006/odoo-hacks-nmit.git
+cd odoo-hacks-nmit
+npm ci
+npm test
+npm start
+```
+
+Open [localhost on port 3000](http://localhost:3000). Use `npm run dev` for watch mode.
+
+## Checkout and storage
+
+Express validates quantities and calculates totals using server prices. A SQLite transaction prevents partial orders. Repeating a checkout token with the same request returns the original receipt within the same database.
+
+| Environment | Storage |
+| --- | --- |
+| Local | SQLite persists inventory and orders in `data/market.sqlite`. |
+| Vercel | [Serverless handler](api/store.js) uses in-memory SQLite. Stock and order history can reset or differ between instances. A real store would need shared persistent storage. |
 
 ## GitHub About
-A campus essentials storefront built with Node.js, Express and SQLite. Students can search supplies, manage a shopping bag and reserve in-stock items for pickup.
+
+[Live demo](https://campus-market-nmit.vercel.app) · Campus essentials storefront with a responsive catalog, bag and pickup reservations. Built with Node.js, Express and SQLite.
