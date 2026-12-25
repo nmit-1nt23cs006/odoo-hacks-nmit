@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Market • NMIT</title>
+<link rel="stylesheet" href="/market.css">
+<script defer src="/market.js"></script>
+</head>
+<body>
+<header><nav>
+<a href="/" class="brand"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#213e31"/><path d="M10 14h20l2 17H8z" fill="#dafa84"/><path d="M15 18v-6a5 5 0 0110 0v6" stroke="#dafa84" fill="none" stroke-width="2.5"/><path d="M15 22q5 7 10 0" fill="none" stroke="#213e31" stroke-width="2"/></svg>Campus Market</a>
+<button class="plain" id="how">How pickup works</button>
+<button id="bag">My bag <b id="count">0</b></button>
+</nav></header>
+<main>
+<section class="hero">
+<div><small>NMIT &nbsp; / &nbsp; STUDENT STORE</small>
+<h1>Campus essentials,<br><i>ready for pickup.</i></h1>
+<p>Reserve your supplies online. Pay when you collect.</p>
+<a class="cta" href="#shop">Shop essentials &nbsp; ↓</a></div>
+<div class="scene" aria-hidden="true"><span class="sun"></span><div id="art"></div><strong>₹0<br><span>pickup fee</span></strong></div>
+</section>
+<section id="shop">
+<div class="row"><h2>Shop essentials</h2>
+<label class="search"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search supplies" aria-label="Search supplies"></label></div>
+<div class="row filters"><div id="tabs"></div>
+<select id="sort" aria-label="Sort products"><option value="default">Featured</option><option value="low">Price · Low to high</option><option value="high">Price · High to low</option><option value="name">Name · A to Z</option></select></div>
+<div id="grid" aria-live="polite">Loading supplies…</div>
+</section>
+<footer>Campus Market &nbsp; / &nbsp; Odoo Hacks NMIT · Demo store. Reservations are simulated and inventory may reset.</footer>
+</main>
+<dialog id="drawer" aria-labelledby="title"><div class="row"><h2 id="title">My bag</h2><button id="close" aria-label="Close">×</button></div><div id="panel"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>
